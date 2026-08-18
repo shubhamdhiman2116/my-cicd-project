@@ -1,2 +1,2 @@
-Testing Jenkins GitHub webhook
+Testing Jenkins automatic CI pipeline
 
