@@ -1,2 +1,2 @@
-Testing Jenkins automatic CI pipeline
+Testing Jenkins fresh workspace
 
