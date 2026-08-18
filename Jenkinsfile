@@ -9,15 +9,27 @@ pipeline {
             }
         }
 
-        stage('Build') {
+        stage('Build Docker Image') {
             steps {
-                echo 'Building application...'
+                sh 'docker build -t my-cicd-app .'
             }
         }
 
-        stage('Test') {
+        stage('Run Application') {
             steps {
-                echo 'Running tests...'
+                sh '''
+                    docker rm -f my-cicd-container || true
+                    docker run -d --name my-cicd-container -p 5000:5000 my-cicd-app
+                '''
+            }
+        }
+
+        stage('Test Application') {
+            steps {
+                sh '''
+                    sleep 5
+                    curl -f http://localhost:5000
+                '''
             }
         }
     }
